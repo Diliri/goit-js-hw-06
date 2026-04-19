@@ -1,95 +1,42 @@
-// Напиши стрілочну функцію sortByDescendingFriendCount(users),
-// яка прийматиме один параметр users — масив об’єктів користувачів.
+// Задача 3. Конструктор рядків (task-3.js)
+// Клас StringBuilder дозволяє зручно маніпулювати рядком,
+// додаючи символи на початок, у кінець або з обох боків одночасно.
 
-// Функція має повертати масив усіх користувачів,
-// відсортованих за спаданням кількостій їх друзів(властивість friends).
+class StringBuilder {
+  // Приватна властивість
+  #value;
 
-const sortByDescendingFriendCount = users => {
-  return users.toSorted((a, b) => b.friends.length - a.friends.length);
-};
-// а якби був порядок ЗРОСТАННЯ? Тоді users.toSorted((a, b) => a.friends.length - b.friends.length);
+  constructor(initialValue) {
+    this.#value = initialValue;
+  }
 
-// Коли ми пишемо b.friends.length - a.friends.length, ми кажемо:
+  // Повертає поточне значення
+  getValue() {
+    return this.#value;
+  }
 
-// "Візьми кількість друзів у другого користувача (b) і відніми кількість друзів першого (a)".
+  // Додає рядок у кінець
+  padEnd(str) {
+    this.#value += str;
+  }
 
-// Якщо результат від'ємний — a ставиться перед b.
-// Якщо результат додатний — b ставиться перед a.
-// Якщо 0 — порядок не змінюється.
+  // Додає рядок на початок
+  padStart(str) {
+    this.#value = str + this.#value;
+  }
 
-console.log(
-  sortByDescendingFriendCount([
-    {
-      name: 'Moore Hensley',
-      friends: ['Sharron Pace'],
-      gender: 'male',
-    },
-    {
-      name: 'Sharlene Bush',
-      friends: ['Briana Decker', 'Sharron Pace'],
-      gender: 'female',
-    },
-    {
-      name: 'Ross Vazquez',
-      friends: ['Marilyn Mcintosh', 'Padilla Garrison', 'Naomi Buckner'],
-      gender: 'male',
-    },
-    {
-      name: 'Elma Head',
-      friends: ['Goldie Gentry', 'Aisha Tran'],
-      gender: 'female',
-    },
-    {
-      name: 'Carey Barr',
-      friends: ['Jordan Sampson', 'Eddie Strong'],
-      gender: 'male',
-    },
-    {
-      name: 'Blackburn Dotson',
-      friends: ['Jacklyn Lucas', 'Linda Chapman'],
-      gender: 'male',
-    },
-    {
-      name: 'Sheree Anthony',
-      friends: ['Goldie Gentry', 'Briana Decker'],
-      gender: 'female',
-    },
-  ])
-);
-// [
-//   {
-//     name: "Ross Vazquez",
-//     friends: ["Marilyn Mcintosh", "Padilla Garrison", "Naomi Buckner"],
-//     gender: "male"
-//   },
-//   {
-//     name: "Sharlene Bush",
-//     friends: ["Briana Decker", "Sharron Pace"],
-//     gender: "female"
-//   },
-//   {
-//     name: "Elma Head",
-//     friends: ["Goldie Gentry", "Aisha Tran"],
-//     gender: "female"
-//   },
-//   {
-//     name: "Carey Barr",
-//     friends: ["Jordan Sampson", "Eddie Strong"],
-//     gender: "male"
-//   },
-//   {
-//     name: "Blackburn Dotson",
-//     friends: ["Jacklyn Lucas", "Linda Chapman"],
-//     gender: "male"
-//   },
-//   {
-//     name: "Sheree Anthony",
-//     friends: ["Goldie Gentry", "Briana Decker"],
-//     gender: "female"
-//   },
-//   {
-//     name: "Moore Hensley",
-//     friends: ["Sharron Pace"],
-//     gender: "male"
-//   }
-// ]
+  // Додає рядок і на початок, і в кінець
+  padBoth(str) {
+    this.#value = str + this.#value + str;
+  }
+}
+
+// Перевірка роботи класу
+const builder = new StringBuilder('.');
+console.log(builder.getValue()); // "."
+builder.padStart('^');
+console.log(builder.getValue()); // "^."
+builder.padEnd('^');
+console.log(builder.getValue()); // "^.^"
+builder.padBoth('=');
+console.log(builder.getValue()); // "=^.^="
